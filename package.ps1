@@ -8,7 +8,7 @@ try {
     $bytes = [System.IO.File]::ReadAllBytes("package.json")
     if ($bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) {
         $content = [System.Text.Encoding]::UTF8.GetString($bytes, 3, $bytes.Length - 3)
-        [System.IO.File]::WriteAllText("package.json", $content, [System.Text.Encoding]::UTF8)
+        [System.IO.File]::WriteAllText("package.json", $content, [System.Text.UTF8Encoding]::new($false))
         Write-Host "✓ 已移除 BOM" -ForegroundColor Green
     }
     $pkg = Get-Content package.json -Raw | ConvertFrom-Json
@@ -17,15 +17,16 @@ try {
 # 2. 更新版本号
 if ($pkg.version -match '(\d+)\.(\d+)\.(\d+)') {
     $newVer = "$($Matches[1]).$($Matches[2]).$([int]$Matches[3]+1)"
-    $content = (Get-Content package.json -Raw) -replace $Matches[0], $newVer
+    $content = ((Get-Content package.json -Raw) -replace $Matches[0], $newVer) -replace "`r`n", "`n"
     [System.IO.File]::WriteAllText("package.json", $content, [System.Text.UTF8Encoding]::new($false))
     Write-Host "✓ 版本更新: $newVer" -ForegroundColor Green
 } else { throw "无法解析版本号" }
 
 # 3. 创建必要文件
 if (-not (Test-Path README.md)) {
-    "# $($pkg.displayName)`n$($pkg.description)`n`n## 安装`n使用 VSIX 文件安装此扩展" |
-    Out-File README.md -Encoding UTF8
+    $readmePath = Join-Path $PWD 'README.md'
+    $readmeText = "# $($pkg.displayName)`n$($pkg.description)`n`n## 安装`n使用 VSIX 文件安装此扩展"
+    [IO.File]::WriteAllText($readmePath, $readmeText, [Text.UTF8Encoding]::new($false))
     Write-Host "✓ 已创建 README" -ForegroundColor Gray
 }
 

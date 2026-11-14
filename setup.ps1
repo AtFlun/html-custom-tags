@@ -82,6 +82,7 @@ if (Test-Path $settingsPath) {
 }
 
 # 保存设置
-$settings | ConvertTo-Json -Depth 10 | Set-Content $settingsPath -Encoding UTF8
+$jsonText = ($settings | ConvertTo-Json -Depth 10) -replace "`r`n", "`n"
+[IO.File]::WriteAllText($settingsPath, $jsonText, [Text.UTF8Encoding]::new($false))
 
 Write-Host "安装完成! 已配置 HTML 文件关联" -ForegroundColor Green
