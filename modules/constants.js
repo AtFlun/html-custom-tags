@@ -1,26 +1,6 @@
 /**
- * HTML自定义标签正则表达式([!开标签名]/[~闭标签名])
- * >查看定义:@see {@link TAG_REGEX}
- */
-const TAG_REGEX = /\[([!~])([^\]\r\n]+)\]/g;
-/**
- * HTML自定义标签正则表达式(仅开标签)
- * >查看定义:@see {@link OPENING_TAG_REGEX}
- */
-const OPENING_TAG_REGEX = /\[!([^\]\r\n]+)\]\s*$/;
-/**
- * 文本片段范围
- * >查看定义:@see {@link TEXT_SNIPPET_RANGE}
- */
-const TEXT_SNIPPET_RANGE = 20;
-/**
- * 当前包主题(用于突出显示自定义标签,并支持大部分语言的语法高亮)
- * >查看定义:@see {@link RECOMMENDED_THEME}
- */
-const RECOMMENDED_THEME = 'Custom Tags Theme';
-
-/**
  * 配置键映射表
+ * >查看定义:@see {@link CONFIG_KEYS}
  *
  * 存储与 VSCode 编辑器自动补全相关的三个设置项的键名,
  * 用于在自定义标签内部临时禁用建议,离开后恢复原始值;
@@ -37,13 +17,16 @@ const CONFIG_KEYS = {
 };
 
 /**
- * 标签类型(OPENING/CLOSING)
- * >查看定义:@see {@link TAG_TYPES}
+ * HTML自定义标签正则表达式(仅开标签)
+ * >查看定义:@see {@link OPENING_TAG_REGEX}
  */
-const TAG_TYPES = {
-    OPENING: 'OPENING',
-    CLOSING: 'CLOSING'
-};
+const OPENING_TAG_REGEX = /\[!([^\]\r\n]+)\]\s*$/;
+
+/**
+ * 当前包主题(用于突出显示自定义标签,并支持大部分语言的语法高亮)
+ * >查看定义:@see {@link RECOMMENDED_THEME}
+ */
+const RECOMMENDED_THEME = 'Custom Tags Theme';
 
 /**
  * 标签显示的名称(开标签/闭标签)
@@ -54,4 +37,25 @@ const TAG_DISPLAY_NAMES = {
     CLOSING: '闭标签'
 };
 
-export { TAG_REGEX, OPENING_TAG_REGEX, TEXT_SNIPPET_RANGE, RECOMMENDED_THEME, CONFIG_KEYS, TAG_TYPES, TAG_DISPLAY_NAMES };
+/**
+ * HTML自定义标签正则表达式([!开标签名]/[~闭标签名])
+ * >查看定义:@see {@link TAG_REGEX}
+ */
+const TAG_REGEX = /\[([!~])([^\]\r\n]+)\]/g;
+
+/**
+ * 标签类型(OPENING/CLOSING)
+ * >查看定义:@see {@link TAG_TYPES}
+ */
+const TAG_TYPES = {
+    OPENING: 'OPENING',
+    CLOSING: 'CLOSING'
+};
+
+/**
+ * 文本片段范围
+ * >查看定义:@see {@link TEXT_SNIPPET_RANGE}
+ */
+const TEXT_SNIPPET_RANGE = 20;
+
+export { CONFIG_KEYS, OPENING_TAG_REGEX, RECOMMENDED_THEME, TAG_DISPLAY_NAMES, TAG_REGEX, TAG_TYPES, TEXT_SNIPPET_RANGE };

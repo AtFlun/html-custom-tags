@@ -1,5 +1,5 @@
 // modules/tagDetailsTemplate.js
-import { TAG_TYPES, TAG_DISPLAY_NAMES } from './constants.js';
+import { TAG_DISPLAY_NAMES, TAG_TYPES } from './constants.js';
 import { sanitizeTagName } from './tagUtils.js';
 
 /**

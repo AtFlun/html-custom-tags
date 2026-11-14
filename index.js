@@ -1,16 +1,16 @@
-import * as vs from 'vscode';
 import { join as pJoin } from 'node:path';
+import * as vs from 'vscode';
 import {
-    TAG_REGEX, OPENING_TAG_REGEX, TEXT_SNIPPET_RANGE, RECOMMENDED_THEME, CONFIG_KEYS, TAG_TYPES, TAG_DISPLAY_NAMES
+    CONFIG_KEYS, OPENING_TAG_REGEX, RECOMMENDED_THEME, TAG_DISPLAY_NAMES, TAG_REGEX, TAG_TYPES, TEXT_SNIPPET_RANGE
 } from './modules/constants.js';
 import { generateTagDetailsHTML } from './modules/tagDetailsTemplate.js';
-import { sanitizeTagName, isInsideTagPosition } from './modules/tagUtils.js';
+import { isInsideTagPosition, sanitizeTagName } from './modules/tagUtils.js';
 
 // 编辑器辅助函数
-function getActiveHtmlEditor() {
+const getActiveHtmlEditor = () => {
     const editor = vs.window.activeTextEditor;
     return editor && editor.document.languageId === 'html' ? editor : null;
-}
+};
 
 // 面板管理器
 class PanelManager {
@@ -521,10 +521,12 @@ const tagDetailPanels = new PanelManager();
 let stateManager;
 
 /**
- * 插件激活/反激活(VScode接口函数)
+ * 插件激活(VScode 接口函数)
+ * >查看定义:@see {@link activate}
  * @param {vs.ExtensionContext} context - 插件上下文对象
+ * @returns {void} 无返回值
  */
-function activate(context) {
+const activate = context => {
     console.log('HTML Custom Tags Highlighter activated');
 
     // 初始化全局状态
@@ -590,15 +592,17 @@ function activate(context) {
 
     setTimeout(showThemePrompt, 3000);                          // 当插件激活时,如果VS Code已经获得焦点,延迟检查主题
     context.subscriptions.push(...commands, ...eventListeners); // 注册所有订阅
-}
+};
 
 /**
- * 插件停用时清理资源(VScode接口函数)
+ * 插件停用时清理资源(VScode 接口函数)
+ * >查看定义:@see {@link deactivate}
+ * @returns {void} 无返回值
  */
-function deactivate() {
+const deactivate = () => {
     console.log('HTML Custom Tags Highlighter deactivated');
     ConfigManager.restoreSuggestions(), tagDetailPanels.disposeAll(), stateManager?.dispose();
     TagHighlighter.dispose(); // 释放高亮资源
-}
+};
 
 export { activate, deactivate };
