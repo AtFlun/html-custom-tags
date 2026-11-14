@@ -1,2 +1,33 @@
-# Set default behavior to automatically normalize line endings.
-* text=auto
+# 默认:所有文本文件统一 LF;Windows 专有脚本另行覆盖
+* text=auto eol=lf
+
+# 路径模式一律用正斜杠 /;Git 在所有平台按 / 解析,Windows 下写反斜杠无效
+
+# Web 与脚本源码
+*.js *.mjs *.cjs *.jsx *.ts *.tsx text eol=lf
+*.json *.jsonc *.yaml *.yml *.toml *.xml *.html *.htm text eol=lf
+*.css *.scss *.sass *.less *.vue *.svelte text eol=lf
+
+# 文档与自定义语法/主题文件
+*.md *.markdown *.rst *.txt *.adoc text eol=lf
+
+# VS Code 扩展相关
+*.vsixmanifest *.vsix text eol=lf
+language-configuration.json text eol=lf
+
+# Unix shell 脚本
+*.sh *.bash *.zsh *.fish text eol=lf
+
+# 版本控制与工具配置
+.gitattributes .gitignore .npmignore .editorconfig .vscodeignore text eol=lf
+
+# Windows 专有脚本:CRLF
+*.bat *.cmd *.ps1 *.psm1 *.psd1 *.vbs text eol=crlf
+
+# 二进制:不做换行符转换
+*.png *.jpg *.jpeg *.gif *.bmp *.ico *.webp binary
+*.woff *.woff2 *.ttf *.otf *.eot binary
+*.mp3 *.mp4 *.wav *.ogg *.webm binary
+*.pdf *.doc *.docx *.xls *.xlsx *.ppt *.pptx binary
+*.zip *.tgz *.gz *.tar *.7z *.rar binary
+*.vsix binary
