@@ -277,7 +277,7 @@ gh repo create 仓库名 --public --push --source .      # 创建远程仓库并
 >
 
 ```PowerShell
-        git remote add origin https://github.com/OpenFlun/html-custom-tags.git
+        git remote add origin https://github.com/AtFlun/html-custom-tags.git
 
         git push -u origin main --force
 ```
