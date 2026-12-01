@@ -2,7 +2,7 @@
   "name": "html-custom-tags",
   "displayName": "HTML Custom Tags Highlighter",
   "description": "为 HTML 中的自定义标签 [!tag][~tag] 提供语法高亮与括号配色,支持标签跳转、统计与自定义;",
-  "version": "1.0.188",
+  "version": "1.0.189",
   "publisher": "flun",
   "type": "module",
   "types": "index.d.ts",
